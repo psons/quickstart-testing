@@ -13,7 +13,7 @@
  * See the License for the specific language governing permissions and
  * limitations under the License.
  */
-import { describe, test, beforeEach, beforeAll, afterAll, expect } from '@jest/globals';
+import { describe, test, beforeEach, beforeAll, afterAll, expect, jest } from '@jest/globals';
 import { initializeTestEnvironment, RulesTestEnvironment } from '@firebase/rules-unit-testing';
 import { expectFirestorePermissionDenied, expectFirestorePermissionUpdateSucceeds, getFirestoreCoverageMeta } from './utils';
 import { readFileSync, createWriteStream } from "node:fs";
@@ -21,11 +21,27 @@ import { get } from "node:http";
 import { resolve } from 'node:path';
 import { doc, getDoc, setDoc, serverTimestamp, setLogLevel } from 'firebase/firestore';
 
+// Increase Jest timeout to accommodate debugging (stepping, breakpoints).
+// Adjust as needed when debugging longer flows.
+jest.setTimeout(120000);
+
 let testEnv: RulesTestEnvironment;
 const PROJECT_ID = 'fakeproject2';
 const FIREBASE_JSON = resolve(__dirname, '../firebase.json');
 
 
+
+/**
+ * @name beforeAll
+ * @description Sets up the test environment before all tests are run.
+ *
+ * This function initializes the Firebase test environment, which includes:
+ * - Silencing expected Firestore security rule rejections to keep test output clean.
+ * - Configuring the Firestore emulator with the correct host, port, and security rules.
+ * - Reading the security rules from the 'firestore.rules' file.
+ *
+ * The initialized test environment is stored in the `testEnv` variable for use in tests.
+ */
 beforeAll(async () => {
   // Silence expected rules rejections from Firestore SDK. Unexpected rejections
   // will still bubble up and will be thrown as an error (failing the tests).

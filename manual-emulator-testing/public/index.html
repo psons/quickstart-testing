@@ -35,7 +35,16 @@
         <form style="padding-top: 12px; padding-bottom: 12px;">
           <input v-model="emailInput" type="email" placeholder="Email" autofocus></textarea>
           <input v-model="passwordInput" type="password" placeholder="Password"></textarea>
+          <!--
+            The `v-on:click` directive attaches a click event listener to this button.
+            The `.prevent` modifier is used to prevent the default behavior of a button inside a form, which is to submit the form and reload the page.
+            When clicked, the `signIn()` method from our Vue instance in `index.js` will be called.
+          -->
           <button v-on:click.prevent="signIn()">Sign In</button>
+          <!--
+            Similarly, this button will call the `signUp()` method on click,
+            also with the default form submission prevented.
+          -->
           <button v-on:click.prevent="signUp()">Sign Up</button>
         </form>
       </div>
@@ -43,6 +52,12 @@
       <div v-else>
         <h4>Messages</h4>
         <ul>
+          <!--
+            The v-for directive loops over the 'messages' array from our Vue instance in index.js.
+            For each item in the array, it creates a new <li> element.
+            The 'msg' variable is an alias for the current item in the array for each iteration,
+            so we can access its properties like 'msg.text'.
+          -->
           <li 
             v-for="(msg, index) in messages"
             v-bind:key="index">
